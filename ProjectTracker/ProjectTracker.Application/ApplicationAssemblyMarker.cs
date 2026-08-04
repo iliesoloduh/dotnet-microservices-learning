@@ -1,7 +1,6 @@
 ﻿namespace ProjectTracker.Application
 {
-    public class Class1
+    public sealed class ApplicationAssemblyMarker
     {
-
     }
 }
