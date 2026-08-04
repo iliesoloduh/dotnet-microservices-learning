@@ -8,8 +8,8 @@ namespace ProjectTracker.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<TaskItem> builder)
         {
-            builder.Property(t => t.Title).IsRequired();
-            builder.Property(t => t.Description).IsRequired(false);
+            builder.Property(t => t.Title).IsRequired().HasMaxLength(200);
+            builder.Property(t => t.Description).IsRequired(false).HasMaxLength(2000);
 
             builder.HasOne(t => t.Project)
                 .WithMany(p => p.Tasks)

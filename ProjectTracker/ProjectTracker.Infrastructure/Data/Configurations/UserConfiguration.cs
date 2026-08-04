@@ -8,8 +8,10 @@ namespace ProjectTracker.Infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
-            builder.Property(u => u.Name).IsRequired();
-            builder.Property(u => u.Email).IsRequired();
+            builder.Property(u => u.Name).IsRequired().HasMaxLength(200);
+            builder.Property(u => u.Email).IsRequired().HasMaxLength(255);
+
+            builder.HasIndex(u => u.Email).IsUnique();
         }
     }
 }
