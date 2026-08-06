@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProjectTracker.Application"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProjectTracker.Infrastructure", "ProjectTracker.Infrastructure\ProjectTracker.Infrastructure.csproj", "{B596D8F9-8AD4-4604-9F83-7E55593EE547}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProjectTracker.Domain.Tests", "tests\ProjectTracker.Domain.Tests\ProjectTracker.Domain.Tests.csproj", "{BC316432-85B5-4C78-B2F8-65544E0E0951}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProjectTracker.Application.Tests", "tests\ProjectTracker.Application.Tests\ProjectTracker.Application.Tests.csproj", "{91AA7FA8-2536-4B7F-94FB-5E1AF6C60A0D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +37,14 @@ Global
 		{B596D8F9-8AD4-4604-9F83-7E55593EE547}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B596D8F9-8AD4-4604-9F83-7E55593EE547}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B596D8F9-8AD4-4604-9F83-7E55593EE547}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC316432-85B5-4C78-B2F8-65544E0E0951}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC316432-85B5-4C78-B2F8-65544E0E0951}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC316432-85B5-4C78-B2F8-65544E0E0951}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC316432-85B5-4C78-B2F8-65544E0E0951}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91AA7FA8-2536-4B7F-94FB-5E1AF6C60A0D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91AA7FA8-2536-4B7F-94FB-5E1AF6C60A0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91AA7FA8-2536-4B7F-94FB-5E1AF6C60A0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91AA7FA8-2536-4B7F-94FB-5E1AF6C60A0D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
