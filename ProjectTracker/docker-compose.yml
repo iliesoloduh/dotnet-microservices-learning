@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: projecttracker-postgres
+    environment:
+      POSTGRES_DB: ProjectTrackerDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin123
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: projecttracker-api
+    depends_on:
+      - postgres
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=ProjectTrackerDb;Username=postgres;Password=admin123"
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:
