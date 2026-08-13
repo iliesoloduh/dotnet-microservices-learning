@@ -13,7 +13,7 @@ services:
 
   api:
     build:
-      context: .
+      context: ./ProjectTracker
       dockerfile: Dockerfile
     container_name: projecttracker-api
     depends_on:
@@ -23,6 +23,35 @@ services:
       ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=ProjectTrackerDb;Username=postgres;Password=admin123"
     ports:
       - "8080:8080"
+
+  gateway:
+    build:
+      context: ./Gateway
+      dockerfile: Dockerfile
+    container_name: gateway-api
+    depends_on:
+      - api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    ports:
+      - "5008:8080"
+
+  notification:
+    build:
+      context: ./NotificationService
+      dockerfile: Dockerfile
+    container_name: notification-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    ports:
+      - "5199:8080"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
 
 volumes:
   postgres-data:
